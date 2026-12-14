@@ -1,6 +1,6 @@
 # How LinkedIn’s Support System Traps Restricted Accounts
 
-If your LinkedIn account is **Login Restricted** (not final) and you try to submit a support form (`TS-EPR`, `li-default-new`, `sdsupport`, `ppq`, `TS-RHA`, `ts-f-appeal`, etc.) using the email associated with that account, you get a popup:
+If your LinkedIn account is **Login Restricted** (not final) and you try to submit a support form (https://www.linkedin.com/help/linkedin/ask/ + `TS-EPR`, `li-default-new`, `sdsupport`, `ppq`, `TS-RHA`, `ts-f-appeal`, etc.) using the email associated with that account, you get a popup:
 
 > *"We’re sorry. There was an error creating your case. Please try again."*
 
