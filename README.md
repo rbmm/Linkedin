@@ -3,7 +3,7 @@
 If your LinkedIn account is **Login Restricted** (not final) and you try to submit a support form ( [TS-EPR](https://www.linkedin.com/help/linkedin/ask/TS-EPR),  [li-default-new](https://www.linkedin.com/help/linkedin/ask/li-default-new),  [sdsupport](https://www.linkedin.com/help/linkedin/ask/sdsupport),  [ppq](https://www.linkedin.com/help/linkedin/ask/ppq),  [TS-RHA](https://www.linkedin.com/help/linkedin/ask/TS-RHA),  [ts-f-appeal](https://www.linkedin.com/help/linkedin/ask/ts-f-appeal), etc.) using the email associated with that account, you get a popup:
 
 > *"We’re sorry. There was an error creating your case. Please try again."*
-!["We’re sorry. There was an error creating your case. Please try again."](er0.png)
+!["We’re sorry. There was an error creating your case. Please try again."](https://raw.githubusercontent.com/rbmm/Linkedin/refs/heads/main/er0.png)
 
 Usually, the page then redirects you to [/help/linkedin/answer/a1617196/](https://www.linkedin.com/help/linkedin/answer/a1617196/).
 
@@ -49,13 +49,13 @@ we can reconstruct the approximate server-side validation logic. *(Note: This is
 
 ```javascript
 RESPONSE standard_form(EMAIL email) {
-  ACCOUNT account = GetAccountByEmail(email);
-  if (account && IsRestricted(account) && !IsAppealLimitReached(account)) {
-    return {
-      "status": "Forbidden",
-      "message": "Account Login Restricted, appeal limit not reached.",
-      "redirectUrl": "/help/linkedin/answer/a1617196/"
-    };
+  if (ACCOUNT account = GetAccountByEmail(email)) {
+    if (IsRestricted(account) && !IsAppealLimitReached(account))
+      return {
+        "status": "Forbidden",
+        "message": "Account Login Restricted, appeal limit not reached.",
+        "redirectUrl": "/help/linkedin/answer/a1617196/"
+      };
   }
   return { "status": "success", "incidentId": GetId(CreateTicket()) };
 }
@@ -63,19 +63,19 @@ RESPONSE standard_form(EMAIL email) {
 
 **The Catch-22:** You cannot submit a ticket using your account's email while you still have the right to appeal. Ironically, the moment your restriction becomes permanent (appeal limit reached), the `if` condition fails, and the system lets you create tickets freely.
 
-!["Account Login Restricted, appeal limit not reached."](403-1.png)
+!["Account Login Restricted, appeal limit not reached."](https://raw.githubusercontent.com/rbmm/Linkedin/refs/heads/main/403-1.png)
 
 ### 2. The Diagnostic Form (`ts-f-appeal`)
 
 ```javascript
 RESPONSE ts_f_appeal(EMAIL email) {
-  ACCOUNT account = GetAccountByEmail(email);
-  if (account && IsRestricted(account) && IsFakeRelatedRestriction(account) && !IsAppealLimitReached(account)) {
-    return {
-      "status": "Forbidden",
-      "message": "Account Login Restricted, appeal limit not reached.",
-      "redirectUrl": "/help/linkedin/answer/a1617196/"
-    };
+  if (ACCOUNT account = GetAccountByEmail(email)) {
+    if (IsRestricted(account) && IsFakeRelatedRestriction(account) && !IsAppealLimitReached(account))
+      return {
+        "status": "Forbidden",
+        "message": "Account Login Restricted, appeal limit not reached.",
+        "redirectUrl": "/help/linkedin/answer/a1617196/"
+      };
   }
   return {
     "status": "Forbidden",
@@ -88,14 +88,14 @@ RESPONSE ts_f_appeal(EMAIL email) {
 * `"Account Login Restricted, appeal limit not reached"` → Flagged as a fake account (name, photo, etc.), appeal window still open.
 * `"not eligible for unrestricted or non-Fake related restriction"` → Either a non-fake restriction or your appeal limit is already reached.
 
-!["Restricted fake account appeal submission is not eligible for unrestricted or non-Fake related restriction."](403-2.png)
+!["Restricted fake account appeal submission is not eligible for unrestricted or non-Fake related restriction."](https://raw.githubusercontent.com/rbmm/Linkedin/refs/heads/main/403-2.png)
 ---
 
 ## Workarounds & The Post-Limit Black Hole
 
 ### While Appeal Limit is NOT Reached
 Submit a standard form using an unassociated (alternate) email and put your primary email and profile URL in the message body. 
-![success](200.png)
+![success](https://raw.githubusercontent.com/rbmm/Linkedin/refs/heads/main/200.png)
 Most agents will close it with a canned privacy reply (*"Please contact us directly from the email address registered on the account"*).
 
 Keep opening tickets until you reach a competent agent. They have the permissions to open a new ticket assigned to your primary email, attach your initial inquiry and prior chat log to it, and close the alternate-email ticket. From that point on, communication continues via your registered email, proving account ownership.
