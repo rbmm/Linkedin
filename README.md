@@ -1,6 +1,6 @@
 # How LinkedIn’s Support System Traps Restricted Accounts
 
-If your LinkedIn account is **Login Restricted** (not final) and you try to submit a support form ( + [TS-EPR](https://www.linkedin.com/help/linkedin/ask/TS-EPR), [li-default-new](https://www.linkedin.com/help/linkedin/ask/li-default-new), [sdsupport](https://www.linkedin.com/help/linkedin/ask/sdsupport), [ppq](https://www.linkedin.com/help/linkedin/ask/ppq), [TS-RHA](https://www.linkedin.com/help/linkedin/ask/TS-RHA), [ts-f-appeal](https://www.linkedin.com/help/linkedin/ask/ts-f-appeal), etc.) using the email associated with that account, you get a popup:
+If your LinkedIn account is **Login Restricted** (not final) and you try to submit a support form ( [TS-EPR](https://www.linkedin.com/help/linkedin/ask/TS-EPR),  [li-default-new](https://www.linkedin.com/help/linkedin/ask/li-default-new),  [sdsupport](https://www.linkedin.com/help/linkedin/ask/sdsupport),  [ppq](https://www.linkedin.com/help/linkedin/ask/ppq),  [TS-RHA](https://www.linkedin.com/help/linkedin/ask/TS-RHA),  [ts-f-appeal](https://www.linkedin.com/help/linkedin/ask/ts-f-appeal), etc.) using the email associated with that account, you get a popup:
 
 > *"We’re sorry. There was an error creating your case. Please try again."*
 
