@@ -4,7 +4,7 @@ If your LinkedIn account is **Login Restricted** (not final) and you try to subm
 
 > *"We’re sorry. There was an error creating your case. Please try again."*
 
-Usually, the page then redirects you to `/help/linkedin/answer/a1617196/`.
+Usually, the page then redirects you to [/help/linkedin/answer/a1617196/](https://www.linkedin.com/help/linkedin/answer/a1617196/).
 
 However, if you submit the exact same form from the same device, IP, browser, and session, changing **only the email** to one not linked to the account, the ticket goes through immediately (`Reference # YYMMDD-N`). This proves the block is tied strictly to the account’s email status, not your network or browser fingerprint.
 
