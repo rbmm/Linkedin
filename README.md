@@ -50,12 +50,13 @@ we can reconstruct the approximate server-side validation logic. *(Note: This is
 ```javascript
 RESPONSE standard_form(EMAIL email) {
   if (ACCOUNT account = GetAccountByEmail(email)) {
-    if (IsRestricted(account) && !IsAppealLimitReached(account))
+    if (IsRestricted(account) && !IsAppealLimitReached(account)) {
       return {
         "status": "Forbidden",
         "message": "Account Login Restricted, appeal limit not reached.",
         "redirectUrl": "/help/linkedin/answer/a1617196/"
       };
+    }
   }
   return { "status": "success", "incidentId": GetId(CreateTicket()) };
 }
@@ -70,12 +71,13 @@ RESPONSE standard_form(EMAIL email) {
 ```javascript
 RESPONSE ts_f_appeal(EMAIL email) {
   if (ACCOUNT account = GetAccountByEmail(email)) {
-    if (IsRestricted(account) && IsFakeRelatedRestriction(account) && !IsAppealLimitReached(account))
+    if (IsRestricted(account) && IsFakeRelatedRestriction(account) && !IsAppealLimitReached(account)) {
       return {
         "status": "Forbidden",
         "message": "Account Login Restricted, appeal limit not reached.",
         "redirectUrl": "/help/linkedin/answer/a1617196/"
       };
+    }
   }
   return {
     "status": "Forbidden",
