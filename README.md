@@ -91,6 +91,13 @@ RESPONSE ts_f_appeal(EMAIL email) {
 * `"not eligible for unrestricted or non-Fake related restriction"` → Either a non-fake restriction or your appeal limit is already reached.
 
 !["Restricted fake account appeal submission is not eligible for unrestricted or non-Fake related restriction."](https://raw.githubusercontent.com/rbmm/Linkedin/refs/heads/main/403-2.png)
+
+Although both cases return a 403 (Forbidden) status, a redirectUrl is present in the event of a fake-related restriction.
+
+This provides a visual distinction when submitting the [ts-f-appeal](https://www.linkedin.com/help/linkedin/ask/ts-f-appeal) form and makes it trivial to check for a fake-related restriction:
+
+• If you are redirected to [/help/linkedin/answer/a1617196/](https://www.linkedin.com/help/linkedin/answer/a1617196/), it means the account has been flagged with a "fake-related restriction," and the appeal limit has not yet been reached.
+• If there is no redirect (i.e., only an error pop-up appears, while the page itself remains unchanged), it indicates either a "non-fake" restriction or that the limit for filing appeals has already been exhausted.
 ---
 
 ## Workarounds & The Post-Limit Black Hole
