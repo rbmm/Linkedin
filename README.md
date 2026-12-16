@@ -92,13 +92,12 @@ RESPONSE ts_f_appeal(EMAIL email) {
 
 !["Restricted fake account appeal submission is not eligible for unrestricted or non-Fake related restriction."](https://raw.githubusercontent.com/rbmm/Linkedin/refs/heads/main/403-2.png)
 
-Although both cases return a 403 (Forbidden) status, a redirectUrl is present in the event of a fake-related restriction.
-
-This provides a visual distinction when submitting the [ts-f-appeal](https://www.linkedin.com/help/linkedin/ask/ts-f-appeal) form and makes it trivial to check for a fake-related restriction:
-
-• If you are **redirected** to [/help/linkedin/answer/a1617196/](https://www.linkedin.com/help/linkedin/answer/a1617196/), it means the account has been flagged with a "fake-related restriction," and the appeal limit has not yet been reached.
-
-• If there is **no redirect** (i.e., only an error pop-up appears, while the page itself remains unchanged), it indicates either a "non-fake" restriction or that the limit for filing appeals has already been exhausted.
+> **The Zero-DevTools Trick: How to Tell If You Were Flagged as "Fake"**
+>
+> Even though both outcomes return a `403 Forbidden`, the backend only includes a `redirectUrl` when the restriction is fake-related. Because the frontend automatically follows that redirect, **you don't even need DevTools to inspect the JSON**—the UI behavior gives it away immediately:
+>
+> * **Error pop-up + redirect** (to [/help/linkedin/answer/a1617196/](https://www.linkedin.com/help/linkedin/answer/a1617196/)) → **Fake-related restriction** (name, photo, identity) with an active appeal window.
+> * **Error pop-up only** (you stay on the same page) → **Non-fake restriction** (e.g., automation/spam) *or* your appeal limit is already exhausted.
 
 ---
 
