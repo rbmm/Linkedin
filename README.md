@@ -66,6 +66,40 @@ RESPONSE standard_form(EMAIL email) {
 
 !["Account Login Restricted, appeal limit not reached."](https://raw.githubusercontent.com/rbmm/Linkedin/refs/heads/main/403-1.png)
 
+```
+HTTP/1.1 403 Forbidden
+Date: Tue, 22 Dec 2026 19:43:43 GMT
+Content-Type: text/plain; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Server: cloudflare
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff
+X-Frame-Options: sameorigin
+Content-Security-Policy: default-src 'none'; connect-src 'self' *.licdn.com *.linkedin.com wss://*.linkedin.com www.recaptcha.net/recaptcha/api2/clr www.google.com/recaptcha/; img-src data: blob: * 'self' *.licdn.com; font-src data: * 'self' *.licdn.com; style-src 'unsafe-inline' 'self' static.licdn.com static-exp1.licdn.com static-exp2.licdn.com static-exp3.licdn.com; script-src 'report-sample' 'sha256-UC6zdmue7Ocse8F/cUL+JEOoLqqZOyyEzZ3HD3Y2I6w=' 'sha256-3woF8BZ54TeXM+czaH3aXoaJsVpiamuAKFsXDykAR/Q=' 'sha256-RFqsjmAF1N5LnfpaHFvPqFlVkeIS/DtTAFor+JjJJVc=' 'sha256-7ojONDInBXepmir5mohQl8otQD3XROkfnfXN9a9zOEk=' 'sha256-PyCXNcEkzRWqbiNr087fizmiBBrq9O6GGD8eV3P09Ik=' static.licdn.com static-exp1.licdn.com static-exp2.licdn.com static-exp3.licdn.com platform.linkedin.com platform-akam.linkedin.com platform-ecst.linkedin.com platform-azur.linkedin.com www.gstatic.com/recaptcha/api2/ www.gstatic.com/recaptcha/releases/ www.gstatic.cn/recaptcha/api2/ www.gstatic.cn/recaptcha/releases/ www.recaptcha.net/recaptcha/api.js www.recaptcha.net/recaptcha/enterprise.js www.google.com/recaptcha/enterprise.js www.google.com/recaptcha/api.js; object-src 'none'; media-src blob: * 'self' *.licdn.com; worker-src blob: static.licdn.com static-exp1.licdn.com static-exp2.licdn.com static-exp3.licdn.com; frame-src blob: lnkd-communities: voyager: 'self' *.licdn.com *.licdn.cn *.linkedin.com www.youtube-nocookie.com www.recaptcha.net www.google.com/recaptcha/ recaptcha.google.com/recaptcha/; frame-ancestors 'self' *.linkedin.biz *.www.linkedin.com:* li.crm.dynamics.com help.linkedin.com; report-uri https://www.linkedin.com/security/csp?f=glh
+X-Li-Fabric: prod-lor1
+Report-To: {"group":"network-errors","max_age":2592000,"endpoints":[{"url":"https://www.linkedin.com/li/rep"}],"include_subdomains":true}
+NEL: {"report_to":"network-errors","max_age":1296000,"success_fraction":0.00066,"failure_fraction":1,"include_subdomains":true}
+Pragma: no-cache
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Cache-Control: no-cache, no-store, no-transform
+X-Li-Pop: cf-prod-lor1-x
+X-Li-Proto: http/1.1
+X-LI-UUID: AAZjPjEcoVeDYj8W/cmLNQ==
+Set-Cookie: PLAY_LANG=ru; Path=/
+Set-Cookie: lang=v=2&lang=ru-RU; Domain=.linkedin.com; Path=/; Secure; SameSite=None
+Set-Cookie: bcookie="v=2&0a333aaf-a5c3-44a3-88b1-ecdde313c303"; domain=.linkedin.com; Path=/; Secure; Expires=Wed, 22-Dec-2027 19:43:43 GMT; SameSite=None
+Set-Cookie: bscookie="v=1&20221017170636c6aa3bfd-aaa4-4c10-862f-fda9bea91a9cAQEKXqZ7IhquuTuL5SdHQvXSaHGhx-pd"; domain=.www.linkedin.com; Path=/; Secure; Expires=Wed, 22-Dec-2027 19:43:43 GMT; HttpOnly; SameSite=None
+cf-cache-status: DYNAMIC
+CF-RAY: a6e19df759085855-WAW
+alt-svc: h3=":443"; ma=86400
+
+86
+{"status":"Forbidden","message":"Account Login Restricted, appeal limit not reached.","redirectUrl":"/help/linkedin/answer/a1617196/"}
+```
+
+
 ### 2. The Diagnostic Form (`ts-f-appeal`)
 
 ```javascript
