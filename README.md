@@ -98,7 +98,12 @@ alt-svc: h3=":443"; ma=86400
 86
 {"status":"Forbidden","message":"Account Login Restricted, appeal limit not reached.","redirectUrl":"/help/linkedin/answer/a1617196/"}
 ```
-
+and yet separate about "cache"
+```
+Pragma: no-cache
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Cache-Control: no-cache, no-store, no-transform
+```
 
 ### 2. The Diagnostic Form (`ts-f-appeal`)
 
