@@ -61,10 +61,9 @@ RESPONSE standard_form(EMAIL email) {
   return { "status": "success", "incidentId": GetId(CreateTicket()) };
 }
 ```
+*are exist check for IsFakeRelatedRestriction(account) under question, because checked only on fake related restriction*
 
 **The Catch-22:** You cannot submit a ticket using your account's email while you still have the right to appeal. Ironically, the moment your restriction becomes permanent (appeal limit reached), the `if` condition fails, and the system lets you create tickets freely.
-
-*are exist check for IsFakeRelatedRestriction(account) under question, because checked only on fake related restriction*
 
 !["Account Login Restricted, appeal limit not reached."](https://raw.githubusercontent.com/rbmm/Linkedin/refs/heads/main/403-1.png)
 
